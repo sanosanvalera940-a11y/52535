@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Расписание">
+  <title>Расписание</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23000'/><text y='.9em' x='50%' text-anchor='middle' font-size='70'>📅</text></svg>">
+</head>
+<body>
+  <div class="app">
+
+    <!-- ВИДЖЕТ (как на скриншоте) -->
+    <section class="widget">
+      <div class="widget-left">
+        <div class="widget-topline">
+          <span id="wRoom">каб. —</span>
+          <span id="wLessonNum" class="pink">УРОК —</span>
+        </div>
+        <div class="widget-subject-row">
+          <span class="book-icon">📕</span>
+          <span id="wSubject" class="widget-subject">Нет урока</span>
+        </div>
+        <div class="widget-next">
+          <div class="ring" id="wRing"><span id="wTimer">0</span></div>
+          <div class="next-info">
+            <div class="next-label">Далее:</div>
+            <div class="next-subject" id="wNext">—</div>
+          </div>
+        </div>
+      </div>
+      <ul class="widget-list" id="wList"></ul>
+    </section>
+
+    <!-- ТУЛБАР -->
+    <div class="toolbar">
+      <div class="week-switch">
+        <button id="prevWeek" class="icon-btn">‹</button>
+        <span id="weekLabel">Неделя</span>
+        <button id="nextWeek" class="icon-btn">›</button>
+      </div>
+      <button id="addLesson" class="primary-btn">+ Урок</button>
+    </div>
+
+    <div id="schedule"></div>
+    <div class="empty" id="emptyState">Пока пусто. Нажми «+ Урок».</div>
+  </div>
+
+  <!-- МОДАЛКА -->
+  <div class="modal" id="modal" hidden>
+    <div class="sheet">
+      <h2 id="modalTitle">Новый урок</h2>
+      <form id="lessonForm">
+        <label>День
+          <select id="daySelect">
+            <option value="1">Понедельник</option>
+            <option value="2">Вторник</option>
+            <option value="3">Среда</option>
+            <option value="4">Четверг</option>
+            <option value="5">Пятница</option>
+            <option value="6">Суббота</option>
+          </select>
+        </label>
+        <div class="row">
+          <label>№ урока<input type="number" id="lessonNum" min="1" max="10" value="1"></label>
+          <label>Кабинет<input type="text" id="room" placeholder="4"></label>
+        </div>
+        <label>Предмет<input type="text" id="subject" placeholder="Лит-ра" required></label>
+        <label>Учитель<input type="text" id="teacher" placeholder="Иванов И.И."></label>
+        <div class="row">
+          <label>Начало<input type="time" id="startTime" value="08:30"></label>
+          <label>Конец<input type="time" id="endTime" value="09:15"></label>
+        </div>
+        <div class="actions">
+          <button type="button" id="cancelBtn" class="ghost-btn">Отмена</button>
+          <button type="submit" class="primary-btn">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
